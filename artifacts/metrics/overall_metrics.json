@@ -1,0 +1,82 @@
+{
+  "profile": "demo",
+  "split": "test",
+  "note": "Computed from held-out test students, pooled over every prediction week from week 2 to week 8. Probabilities are MC-dropout means over 30 stochastic passes.",
+  "decision_threshold": 0.25999999999999995,
+  "pooled_all_weeks": {
+    "n": 574,
+    "threshold": 0.25999999999999995,
+    "positive_rate": 0.4634146341463415,
+    "base_rate": 0.34146341463414637,
+    "accuracy": 0.7526132404181185,
+    "precision": 0.6015037593984962,
+    "recall": 0.8163265306122449,
+    "f1_score": 0.6926406926406926,
+    "f2_score": 0.7619047619047619,
+    "auc_roc": 0.8446846992765359,
+    "average_precision": 0.779038730085895,
+    "true_positives": 160,
+    "false_positives": 106,
+    "false_negatives": 36,
+    "true_negatives": 272
+  },
+  "pooled_all_weeks_at_0.5": {
+    "n": 574,
+    "threshold": 0.5,
+    "positive_rate": 0.26306620209059234,
+    "base_rate": 0.34146341463414637,
+    "accuracy": 0.7857142857142857,
+    "precision": 0.7417218543046358,
+    "recall": 0.5714285714285714,
+    "f1_score": 0.6455331412103746,
+    "f2_score": 0.5989304812834224,
+    "auc_roc": 0.8446846992765359,
+    "average_precision": 0.779038730085895,
+    "true_positives": 112,
+    "false_positives": 39,
+    "false_negatives": 84,
+    "true_negatives": 339
+  },
+  "confidence_intervals_95": {
+    "auc_roc": {
+      "point": 0.8446846992765359,
+      "lower": 0.7506419041917273,
+      "upper": 0.9240150408587688
+    },
+    "f1_score": {
+      "point": 0.6926406926406926,
+      "lower": 0.5686061381074169,
+      "upper": 0.793684746625923
+    },
+    "precision": {
+      "point": 0.6015037593984962,
+      "lower": 0.4588443651308674,
+      "upper": 0.7480381916546146
+    },
+    "recall": {
+      "point": 0.8163265306122449,
+      "lower": 0.6818056943056943,
+      "upper": 0.9285714285714286
+    }
+  },
+  "confidence_interval_note": "Percentile bootstrap over 82 held-out students (resampled at the student level, not the row level). The intervals are wide because the test split is small - that is a property of this POC, not something to round away.",
+  "final_week": {
+    "n": 82,
+    "threshold": 0.25999999999999995,
+    "positive_rate": 0.3902439024390244,
+    "base_rate": 0.34146341463414637,
+    "accuracy": 0.8292682926829268,
+    "precision": 0.71875,
+    "recall": 0.8214285714285714,
+    "f1_score": 0.7666666666666667,
+    "f2_score": 0.7986111111111112,
+    "auc_roc": 0.8763227513227513,
+    "average_precision": 0.8332203467021702,
+    "true_positives": 23,
+    "false_positives": 9,
+    "false_negatives": 5,
+    "true_negatives": 45
+  },
+  "earliest_week_reaching_f1_target": 2,
+  "f1_target_used": 0.6
+}

@@ -1,0 +1,49 @@
+{
+  "mc_samples": 30,
+  "mean_confidence": 0.9028249905307606,
+  "mean_uncertainty_std": 0.04858750473461972,
+  "median_uncertainty_std": 0.04772302802708288,
+  "max_uncertainty_std": 0.11195363371100016,
+  "uncertainty_review_threshold": 0.08,
+  "borderline_review_band": 0.1,
+  "share_flagged_for_review": 0.28397212543554007,
+  "share_flagged_high_uncertainty": 0.08536585365853659,
+  "share_flagged_borderline": 0.23519163763066203,
+  "expected_calibration_error": 0.037913110763956766,
+  "confidence_buckets": [
+    {
+      "bucket": "0.00-0.70",
+      "count": 0,
+      "mean_confidence": null,
+      "observed_accuracy": null
+    },
+    {
+      "bucket": "0.70-0.80",
+      "count": 3,
+      "mean_confidence": 0.7850860223383571,
+      "observed_accuracy": 0.3333333333333333
+    },
+    {
+      "bucket": "0.80-0.90",
+      "count": 254,
+      "mean_confidence": 0.865789906097764,
+      "observed_accuracy": 0.594488188976378
+    },
+    {
+      "bucket": "0.90-0.95",
+      "count": 228,
+      "mean_confidence": 0.9219187330476626,
+      "observed_accuracy": 0.8640350877192983
+    },
+    {
+      "bucket": "0.95-1.00",
+      "count": 89,
+      "mean_confidence": 0.9635750473476672,
+      "observed_accuracy": 0.9325842696629213
+    }
+  ],
+  "uncertainty_by_outcome": {
+    "dropout": 0.053845973853029125,
+    "retained": 0.0458608911176667
+  }
+}

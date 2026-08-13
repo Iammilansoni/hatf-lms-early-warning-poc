@@ -1,0 +1,209 @@
+{
+  "student_id": "student_high_risk_001",
+  "week": 5,
+  "risk_probability": 0.4,
+  "risk_level": "medium",
+  "confidence_score": 0.8364,
+  "uncertainty_std": 0.0818,
+  "uncertainty_level": "high",
+  "requires_human_review": true,
+  "review_reason": "high model uncertainty across stochastic passes",
+  "decision_threshold": 0.26,
+  "top_attention_weeks": [
+    {
+      "week": 5,
+      "attention_weight": 0.2119
+    },
+    {
+      "week": 4,
+      "attention_weight": 0.2037
+    },
+    {
+      "week": 3,
+      "attention_weight": 0.197
+    }
+  ],
+  "attention_is_concentrated": false,
+  "attention_spread": 0.0192,
+  "temporal_window_usage": [
+    {
+      "scale_weeks": 1,
+      "label": "1-week window",
+      "usage": 0.3767
+    },
+    {
+      "scale_weeks": 3,
+      "label": "3-week window",
+      "usage": 0.3466
+    },
+    {
+      "scale_weeks": 7,
+      "label": "7-week window",
+      "usage": 0.2767
+    }
+  ],
+  "attention_weights": [
+    {
+      "week": 1,
+      "weight": 0.1927
+    },
+    {
+      "week": 2,
+      "weight": 0.1948
+    },
+    {
+      "week": 3,
+      "weight": 0.197
+    },
+    {
+      "week": 4,
+      "weight": 0.2037
+    },
+    {
+      "week": 5,
+      "weight": 0.2119
+    }
+  ],
+  "top_behavioral_indicators": [
+    {
+      "feature": "assignment_submissions",
+      "label": "Assignments submitted",
+      "group": "assessment",
+      "unit": "per week",
+      "impact_on_risk": 0.1159,
+      "direction": "increases risk",
+      "observed_value": 1.0,
+      "cohort_average": 1.35,
+      "observed_display": "1.0",
+      "cohort_display": "1.3",
+      "comparison": "below the cohort average",
+      "window": "weeks 3-5",
+      "higher_is_better": true,
+      "concerning_side": true
+    },
+    {
+      "feature": "late_submissions",
+      "label": "Late submissions",
+      "group": "assessment",
+      "unit": "per week",
+      "impact_on_risk": 0.1092,
+      "direction": "increases risk",
+      "observed_value": 1.0,
+      "cohort_average": 0.2,
+      "observed_display": "1.0",
+      "cohort_display": "0.2",
+      "comparison": "above the cohort average",
+      "window": "weeks 3-5",
+      "higher_is_better": false,
+      "concerning_side": true
+    },
+    {
+      "feature": "time_of_day_entropy",
+      "label": "Irregularity of study times",
+      "group": "temporal",
+      "unit": "0-1 score",
+      "impact_on_risk": 0.0235,
+      "direction": "increases risk",
+      "observed_value": 0.57,
+      "cohort_average": 0.47,
+      "observed_display": "0.57",
+      "cohort_display": "0.47",
+      "comparison": "above the cohort average",
+      "window": "weeks 3-5",
+      "higher_is_better": false,
+      "concerning_side": true
+    },
+    {
+      "feature": "cum_missing_activities",
+      "label": "Missed activities so far",
+      "group": "assessment",
+      "unit": "cumulative",
+      "impact_on_risk": 0.0235,
+      "direction": "increases risk",
+      "observed_value": 4.67,
+      "cohort_average": 2.97,
+      "observed_display": "4.7",
+      "cohort_display": "3.0",
+      "comparison": "above the cohort average",
+      "window": "weeks 3-5",
+      "higher_is_better": false,
+      "concerning_side": true
+    }
+  ],
+  "protective_indicators": [
+    {
+      "feature": "content_views",
+      "label": "Course material views",
+      "group": "activity",
+      "unit": "per week",
+      "impact_on_risk": -0.0896,
+      "direction": "reduces risk",
+      "observed_value": 11.33,
+      "cohort_average": 8.41,
+      "observed_display": "11",
+      "cohort_display": "8.4",
+      "comparison": "above the cohort average",
+      "window": "weeks 3-5",
+      "higher_is_better": true,
+      "concerning_side": false
+    },
+    {
+      "feature": "quiz_score_observed",
+      "label": "Weeks with a graded quiz",
+      "group": "assessment",
+      "unit": "0/1 flag",
+      "impact_on_risk": -0.0641,
+      "direction": "reduces risk",
+      "observed_value": 0.67,
+      "cohort_average": 0.59,
+      "observed_display": "0.67",
+      "cohort_display": "0.59",
+      "comparison": "above the cohort average",
+      "window": "weeks 3-5",
+      "higher_is_better": true,
+      "concerning_side": false
+    },
+    {
+      "feature": "login_count",
+      "label": "Logins",
+      "group": "activity",
+      "unit": "per week",
+      "impact_on_risk": -0.0394,
+      "direction": "reduces risk",
+      "observed_value": 5.0,
+      "cohort_average": 4.37,
+      "observed_display": "5.0",
+      "cohort_display": "4.4",
+      "comparison": "above the cohort average",
+      "window": "weeks 3-5",
+      "higher_is_better": true,
+      "concerning_side": false
+    },
+    {
+      "feature": "session_minutes",
+      "label": "Time on platform",
+      "group": "activity",
+      "unit": "minutes/week",
+      "impact_on_risk": -0.0163,
+      "direction": "reduces risk",
+      "observed_value": 19.84,
+      "cohort_average": 19.62,
+      "observed_display": "20",
+      "cohort_display": "20",
+      "comparison": "above the cohort average",
+      "window": "weeks 3-5",
+      "higher_is_better": true,
+      "concerning_side": false
+    }
+  ],
+  "natural_language_explanation": "At week 5, this student shows some early warning signs (risk score 40%). This is an opportunity for a light-touch check-in. The model draws on the whole history so far fairly evenly rather than singling out any particular week. The signals contributing most are that assignments submitted is below the cohort average (1.0 vs 1.3 over weeks 3-5); late submissions is above the cohort average (1.0 vs 0.2 over weeks 3-5); irregularity of study times is above the cohort average (0.57 vs 0.47 over weeks 3-5). On the positive side, course material views is above the cohort average. Model confidence is 84% and uncertainty is high (high model uncertainty across stochastic passes), so advisor review is recommended before acting on this score.",
+  "recommended_actions": [
+    "Review upcoming assessment deadlines with the student and agree a realistic plan.",
+    "Offer academic support: office hours, tutoring, or a worked review of recent work.",
+    "Ask whether their routine has changed - work shifts, caring responsibilities, a timetable clash.",
+    "Suggest agreeing one fixed study slot a week, and check whether it holds.",
+    "Treat this flag as a prompt to look, not a conclusion - the model is not confident here."
+  ],
+  "method_note": "Important weeks come from the model's attention weights. Indicator impact is measured by occlusion: each signal is replaced with the cohort average and the change in risk is recorded. This shows what the model is sensitive to - it is not a causal claim.",
+  "responsible_ai_note": "This is a decision-support signal, not a judgement about the student. It highlights a possible opportunity for timely support and should be reviewed by an educator or advisor alongside context the LMS cannot see."
+}

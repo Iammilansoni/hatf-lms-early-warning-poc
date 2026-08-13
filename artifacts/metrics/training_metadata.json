@@ -1,0 +1,250 @@
+{
+  "profile": "demo",
+  "seed": 42,
+  "trained_at": "2026-08-12T07:13:38+00:00",
+  "training_seconds": 46.2,
+  "device": "cpu",
+  "epochs_run": 15,
+  "epochs_configured": 45,
+  "best_epoch": 5,
+  "best_val_auc_roc": 0.8694122326591806,
+  "early_stopping_metric": "validation ROC-AUC",
+  "decision_threshold": 0.25999999999999995,
+  "decision_threshold_source": "Smoothed F2-optimal on the validation split, subject to flagging at most 40% of the cohort. F2 weights recall twice as heavily as precision because missing a student who needed support is a worse error than an unnecessary check-in; the flag-rate cap keeps the result actionable.",
+  "input_noise_std": 0.1,
+  "calibration": {
+    "method": "Platt scaling fitted on the validation split",
+    "slope": 0.8909964970804972,
+    "intercept": -0.2555726838733953,
+    "validation_ece_before": 0.034863056387830944,
+    "validation_ece_after": 0.04272702880024735,
+    "note": "Monotonic, so ROC-AUC and all ranking metrics are unchanged. It only puts the probabilities on a scale where 0.30 means roughly a 30% chance."
+  },
+  "validation_at_tuned_threshold": {
+    "threshold": 0.25999999999999995,
+    "beta": 2.0,
+    "max_flag_rate": 0.4,
+    "flag_rate": 0.3965014577259475,
+    "capacity_constraint_binding": false,
+    "fbeta": 0.7333948339483395,
+    "f1": 0.6694736842105263,
+    "precision": 0.5845588235294118,
+    "recall": 0.7832512315270936
+  },
+  "positive_class_weight": 2.3333332538604736,
+  "fairness_lambda": 0.15,
+  "mc_samples": 30,
+  "num_parameters": 59951,
+  "architecture": {
+    "name": "HATF (Hybrid Attention Temporal Framework)",
+    "num_parameters": 59951,
+    "num_features": 25,
+    "conv_kernel_sizes": [
+      1,
+      3,
+      7
+    ],
+    "conv_channels_per_scale": 16,
+    "conv_padding": "causal (left-only)",
+    "adaptive_time_windows": true,
+    "window_scale_labels": [
+      "1-week",
+      "3-week",
+      "7-week"
+    ],
+    "hidden_size": 64,
+    "lstm_layers": 1,
+    "lstm_direction": "unidirectional",
+    "attention_heads": 8,
+    "dropout_rate": 0.35,
+    "prediction_week_embedding": true,
+    "static_features_used": [
+      "course_id"
+    ],
+    "sensitive_attributes_in_model": false
+  },
+  "dataset": {
+    "num_students": 500,
+    "num_weeks": 8,
+    "num_features": 25,
+    "feature_names": [
+      "login_count",
+      "session_minutes",
+      "content_views",
+      "time_of_day_entropy",
+      "day_regularity",
+      "weekend_activity_ratio",
+      "quiz_attempts",
+      "quiz_avg_score",
+      "assignment_submissions",
+      "assignment_avg_score",
+      "late_submissions",
+      "missing_activities",
+      "forum_posts",
+      "forum_replies",
+      "peer_help_requests",
+      "login_count_delta",
+      "session_minutes_delta",
+      "content_views_delta",
+      "inactive_week",
+      "day_regularity_delta",
+      "quiz_avg_score_delta",
+      "cum_missing_activities",
+      "cum_late_submissions",
+      "quiz_score_observed",
+      "assignment_score_observed"
+    ],
+    "splits": {
+      "train": {
+        "count": 320,
+        "dropout_rate": 0.3
+      },
+      "val": {
+        "count": 98,
+        "dropout_rate": 0.29591836734693877
+      },
+      "test": {
+        "count": 82,
+        "dropout_rate": 0.34146341463414637
+      }
+    },
+    "min_prediction_week": 2
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.946781303201403,
+      "train_bce": 0.944588531766619,
+      "train_fairness_penalty": 0.014618495998105833,
+      "val_auc_roc": 0.8351334536813226,
+      "val_f1_at_0.5": 0.6449864498644986,
+      "learning_rate": 0.0003
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.7425809902804238,
+      "train_bce": 0.7301375380584172,
+      "train_fairness_penalty": 0.0829563415476254,
+      "val_auc_roc": 0.8561535558751237,
+      "val_f1_at_0.5": 0.6738544474393531,
+      "learning_rate": 0.0003
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.6381965202944619,
+      "train_bce": 0.6139547416142055,
+      "train_fairness_penalty": 0.16161185673304967,
+      "val_auc_roc": 0.8617935929994185,
+      "val_f1_at_0.5": 0.6927083333333334,
+      "learning_rate": 0.0003
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.6023619702884129,
+      "train_bce": 0.5781264109270913,
+      "train_fairness_penalty": 0.16157036806855882,
+      "val_auc_roc": 0.8670664667666166,
+      "val_f1_at_0.5": 0.6931216931216931,
+      "learning_rate": 0.0003
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.5843184164592198,
+      "train_bce": 0.5608052900859288,
+      "train_fairness_penalty": 0.1567541824919837,
+      "val_auc_roc": 0.8694122326591806,
+      "val_f1_at_0.5": 0.6965699208443272,
+      "learning_rate": 0.0003
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.564136176449912,
+      "train_bce": 0.5415665328502655,
+      "train_fairness_penalty": 0.15046428803886686,
+      "val_auc_roc": 0.8685759161235709,
+      "val_f1_at_0.5": 0.6931216931216931,
+      "learning_rate": 0.0003
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.5272552098546709,
+      "train_bce": 0.5036332743508475,
+      "train_fairness_penalty": 0.15747955686279705,
+      "val_auc_roc": 0.8635478179277708,
+      "val_f1_at_0.5": 0.6892950391644909,
+      "learning_rate": 0.0003
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.5017562202044896,
+      "train_bce": 0.47555747883660454,
+      "train_fairness_penalty": 0.1746582676257406,
+      "val_auc_roc": 0.8612836438923396,
+      "val_f1_at_0.5": 0.680628272251309,
+      "learning_rate": 0.0003
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.4727629738194602,
+      "train_bce": 0.4461672374180385,
+      "train_fairness_penalty": 0.17730493055922644,
+      "val_auc_roc": 0.8590092708747668,
+      "val_f1_at_0.5": 0.6824146981627297,
+      "learning_rate": 0.0003
+    },
+    {
+      "epoch": 10,
+      "train_loss": 0.4412933911596026,
+      "train_bce": 0.41571812544550213,
+      "train_fairness_penalty": 0.1705017688018935,
+      "val_auc_roc": 0.858662505481953,
+      "val_f1_at_0.5": 0.6684491978609626,
+      "learning_rate": 0.00015
+    },
+    {
+      "epoch": 11,
+      "train_loss": 0.4174635465656008,
+      "train_bce": 0.3883193050112043,
+      "train_fairness_penalty": 0.194294938657965,
+      "val_auc_roc": 0.8542259482503647,
+      "val_f1_at_0.5": 0.6666666666666666,
+      "learning_rate": 0.00015
+    },
+    {
+      "epoch": 12,
+      "train_loss": 0.412464639544487,
+      "train_bce": 0.38502913543156214,
+      "train_fairness_penalty": 0.18290334407772338,
+      "val_auc_roc": 0.8504625238401207,
+      "val_f1_at_0.5": 0.6596858638743456,
+      "learning_rate": 0.00015
+    },
+    {
+      "epoch": 13,
+      "train_loss": 0.39989227993147713,
+      "train_bce": 0.3682710153715951,
+      "train_fairness_penalty": 0.21080842103276934,
+      "val_auc_roc": 0.847086660751257,
+      "val_f1_at_0.5": 0.6434316353887399,
+      "learning_rate": 0.00015
+    },
+    {
+      "epoch": 14,
+      "train_loss": 0.3720690986939839,
+      "train_bce": 0.34173084242003304,
+      "train_fairness_penalty": 0.20225503934281214,
+      "val_auc_roc": 0.8466073085906027,
+      "val_f1_at_0.5": 0.6432432432432432,
+      "learning_rate": 0.00015
+    },
+    {
+      "epoch": 15,
+      "train_loss": 0.3681604542902538,
+      "train_bce": 0.34034219341618677,
+      "train_fairness_penalty": 0.18545508278267725,
+      "val_auc_roc": 0.8430682617874736,
+      "val_f1_at_0.5": 0.6419098143236074,
+      "learning_rate": 7.5e-05
+    }
+  ]
+}

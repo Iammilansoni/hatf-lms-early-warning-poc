@@ -1,0 +1,241 @@
+{
+  "profile": "demo",
+  "note": "Demo students are generated from the same simulator as everyone else; only their behavioural archetype is fixed. The risk scores below are real model output on held-out students.",
+  "decision_threshold": 0.26,
+  "students": [
+    {
+      "student_id": "student_high_risk_001",
+      "split": "test",
+      "actual_outcome": "dropout",
+      "risk_at_earliest_week": {
+        "week": 2,
+        "risk_probability": 0.2775,
+        "risk_level": "medium"
+      },
+      "risk_at_final_week": {
+        "week": 8,
+        "risk_probability": 0.5697,
+        "risk_level": "medium",
+        "confidence_score": 0.8772,
+        "requires_human_review": false
+      },
+      "trajectory": [
+        0.2775,
+        0.2469,
+        0.2999,
+        0.4138,
+        0.4782,
+        0.5278,
+        0.5697
+      ]
+    },
+    {
+      "student_id": "student_high_risk_002",
+      "split": "test",
+      "actual_outcome": "dropout",
+      "risk_at_earliest_week": {
+        "week": 2,
+        "risk_probability": 0.4995,
+        "risk_level": "medium"
+      },
+      "risk_at_final_week": {
+        "week": 8,
+        "risk_probability": 0.4643,
+        "risk_level": "medium",
+        "confidence_score": 0.8741,
+        "requires_human_review": false
+      },
+      "trajectory": [
+        0.4995,
+        0.4985,
+        0.5372,
+        0.5143,
+        0.4935,
+        0.4503,
+        0.4643
+      ]
+    },
+    {
+      "student_id": "student_high_risk_003",
+      "split": "test",
+      "actual_outcome": "dropout",
+      "risk_at_earliest_week": {
+        "week": 2,
+        "risk_probability": 0.7512,
+        "risk_level": "high"
+      },
+      "risk_at_final_week": {
+        "week": 8,
+        "risk_probability": 0.8931,
+        "risk_level": "high",
+        "confidence_score": 0.9318,
+        "requires_human_review": false
+      },
+      "trajectory": [
+        0.7512,
+        0.7979,
+        0.8442,
+        0.8443,
+        0.8839,
+        0.8762,
+        0.8931
+      ]
+    },
+    {
+      "student_id": "student_low_risk_001",
+      "split": "test",
+      "actual_outcome": "retained",
+      "risk_at_earliest_week": {
+        "week": 2,
+        "risk_probability": 0.205,
+        "risk_level": "low"
+      },
+      "risk_at_final_week": {
+        "week": 8,
+        "risk_probability": 0.0781,
+        "risk_level": "low",
+        "confidence_score": 0.9335,
+        "requires_human_review": false
+      },
+      "trajectory": [
+        0.205,
+        0.1965,
+        0.1508,
+        0.1229,
+        0.0913,
+        0.0963,
+        0.0781
+      ]
+    },
+    {
+      "student_id": "student_low_risk_002",
+      "split": "test",
+      "actual_outcome": "retained",
+      "risk_at_earliest_week": {
+        "week": 2,
+        "risk_probability": 0.3586,
+        "risk_level": "medium"
+      },
+      "risk_at_final_week": {
+        "week": 8,
+        "risk_probability": 0.0335,
+        "risk_level": "low",
+        "confidence_score": 0.9586,
+        "requires_human_review": false
+      },
+      "trajectory": [
+        0.3586,
+        0.2693,
+        0.1696,
+        0.1334,
+        0.0849,
+        0.0568,
+        0.0335
+      ]
+    },
+    {
+      "student_id": "student_low_risk_003",
+      "split": "test",
+      "actual_outcome": "retained",
+      "risk_at_earliest_week": {
+        "week": 2,
+        "risk_probability": 0.2935,
+        "risk_level": "medium"
+      },
+      "risk_at_final_week": {
+        "week": 8,
+        "risk_probability": 0.2025,
+        "risk_level": "low",
+        "confidence_score": 0.8844,
+        "requires_human_review": true
+      },
+      "trajectory": [
+        0.2935,
+        0.3046,
+        0.2818,
+        0.2894,
+        0.2693,
+        0.2488,
+        0.2025
+      ]
+    },
+    {
+      "student_id": "student_medium_risk_001",
+      "split": "test",
+      "actual_outcome": "dropout",
+      "risk_at_earliest_week": {
+        "week": 2,
+        "risk_probability": 0.6605,
+        "risk_level": "high"
+      },
+      "risk_at_final_week": {
+        "week": 8,
+        "risk_probability": 0.7542,
+        "risk_level": "high",
+        "confidence_score": 0.8966,
+        "requires_human_review": false
+      },
+      "trajectory": [
+        0.6605,
+        0.7439,
+        0.8265,
+        0.8187,
+        0.8386,
+        0.7855,
+        0.7542
+      ]
+    },
+    {
+      "student_id": "student_medium_risk_002",
+      "split": "test",
+      "actual_outcome": "dropout",
+      "risk_at_earliest_week": {
+        "week": 2,
+        "risk_probability": 0.6589,
+        "risk_level": "high"
+      },
+      "risk_at_final_week": {
+        "week": 8,
+        "risk_probability": 0.7309,
+        "risk_level": "high",
+        "confidence_score": 0.9056,
+        "requires_human_review": false
+      },
+      "trajectory": [
+        0.6589,
+        0.6426,
+        0.6275,
+        0.5947,
+        0.6552,
+        0.6957,
+        0.7309
+      ]
+    },
+    {
+      "student_id": "student_medium_risk_003",
+      "split": "test",
+      "actual_outcome": "dropout",
+      "risk_at_earliest_week": {
+        "week": 2,
+        "risk_probability": 0.2702,
+        "risk_level": "medium"
+      },
+      "risk_at_final_week": {
+        "week": 8,
+        "risk_probability": 0.6043,
+        "risk_level": "high",
+        "confidence_score": 0.8654,
+        "requires_human_review": false
+      },
+      "trajectory": [
+        0.2702,
+        0.1981,
+        0.2251,
+        0.3077,
+        0.4282,
+        0.4936,
+        0.6043
+      ]
+    }
+  ]
+}

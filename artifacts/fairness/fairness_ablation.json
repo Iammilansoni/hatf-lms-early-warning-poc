@@ -1,0 +1,39 @@
+{
+  "profile": "demo",
+  "seed": 42,
+  "note": "Both runs use identical data, splits and seeds; only training.fairness_lambda differs. The regularised run is the checkpoint shipped in artifacts/model/model.pt.",
+  "baseline_lambda_0": {
+    "auc_roc": 0.8442932728647015,
+    "f1_score": 0.6911447084233261,
+    "precision": 0.599250936329588,
+    "recall": 0.8163265306122449,
+    "decision_threshold": 0.25999999999999995,
+    "worst_demographic_parity_difference": 0.2,
+    "worst_equalized_odds_difference": 0.3157894736842105,
+    "per_attribute_parity_difference": {
+      "gender": 0.04240766073871405,
+      "age_group": 0.14009661835748788,
+      "academic_background": 0.2
+    }
+  },
+  "regularised": {
+    "fairness_lambda": 0.15,
+    "auc_roc": 0.8446846992765359,
+    "f1_score": 0.6926406926406926,
+    "precision": 0.6015037593984962,
+    "recall": 0.8163265306122449,
+    "decision_threshold": 0.25999999999999995,
+    "worst_demographic_parity_difference": 0.2,
+    "worst_equalized_odds_difference": 0.33333333333333337,
+    "per_attribute_parity_difference": {
+      "gender": 0.04240766073871405,
+      "age_group": 0.11231884057971014,
+      "academic_background": 0.2
+    }
+  },
+  "delta": {
+    "auc_roc": 0.00039142641183442795,
+    "f1_score": 0.0014959842173665194,
+    "worst_demographic_parity_difference": 0.0
+  }
+}
