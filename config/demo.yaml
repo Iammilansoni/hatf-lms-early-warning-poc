@@ -1,0 +1,24 @@
+# ---------------------------------------------------------------------------
+# Fast demo profile: 500 synthetic students x 8 weeks.
+#
+# `extends` performs a deep merge on top of config/base.yaml, so only the keys
+# that differ from the full profile are listed here.
+# Target: data generation < 30s, full training < 3 min on a laptop CPU.
+# ---------------------------------------------------------------------------
+
+extends: base.yaml
+
+data:
+  num_students: 500
+  num_weeks: 8
+  num_courses: 4
+
+training:
+  epochs: 45
+  patience: 10
+
+inference:
+  mc_samples: 30
+
+fairness:
+  min_group_size: 15

@@ -1,0 +1,129 @@
+# ---------------------------------------------------------------------------
+# HATF LMS Early Warning POC - full configuration.
+#
+# This is the "full" profile: 1200 synthetic students x 12 weeks.
+# For the fast recruiter-facing demo use config/demo.yaml (which extends this).
+# ---------------------------------------------------------------------------
+
+seed: 42
+
+data:
+  num_students: 1200
+  num_weeks: 12
+  num_courses: 6
+  # Target share of students whose synthetic trajectory ends in dropout.
+  # The generator solves for an intercept that hits this rate, it is NOT a hard label.
+  dropout_target_rate: 0.28
+  # Fraction of labels randomly flipped so the task is never trivially separable.
+  label_noise_rate: 0.02
+  # Std-dev of the irreducible noise term in the latent dropout propensity. Two
+  # students with identical logs can still end differently - as in reality - so a
+  # perfect classifier is impossible by construction.
+  propensity_noise: 0.45
+  # Number of stable, named demo students per risk band (high / medium / low).
+  demo_students_per_band: 3
+  raw_dir: data/raw
+  processed_dir: data/processed
+
+features:
+  # Earliest week at which the system is allowed to produce a prediction.
+  min_prediction_week: 2
+  # Adds causal derived features (week-over-week deltas, cumulative counts, flags).
+  include_derived: true
+  # A larger validation split than the usual 70/15/15. Early stopping and the
+  # operating threshold are both chosen on validation, and on a few hundred
+  # students a 15% split is too noisy to choose either one stably.
+  train_ratio: 0.65
+  val_ratio: 0.20
+  test_ratio: 0.15
+
+model:
+  hidden_size: 64
+  # Multi-scale causal convolution: very short / short / medium-term behaviour.
+  kernel_sizes: [1, 3, 7]
+  # Deliberately narrow. A student contributes several correlated training
+  # examples (one per prediction week), so the effective sample size is closer to
+  # the student count than the example count - capacity has to match that.
+  conv_channels_per_scale: 16
+  # Adaptive time windows: a learned per-student, per-week gate over the kernel
+  # scales, so the model chooses how much history to read instead of being told.
+  # This is the paper's "flexible, information-driven time windows". Set to false
+  # to fall back to a fixed equal-weight combination (see `make ablation`).
+  adaptive_windows: true
+  lstm_layers: 1
+  num_heads: 8
+  dropout_rate: 0.35
+  static_embed_dim: 8
+  # Static context (course_id) concatenated with the attention context vector.
+  use_static_features: true
+  # Sensitive attributes are deliberately EXCLUDED from model inputs by default.
+  # See docs/ETHICS.md - they are still used for fairness evaluation and for the
+  # in-batch fairness regularizer.
+  include_sensitive_in_model: false
+
+training:
+  batch_size: 64
+  epochs: 60
+  learning_rate: 0.0003
+  weight_decay: 0.001
+  # Gaussian jitter added to observed weeks during training only. A student
+  # contributes one example per prediction week, all sharing a label, so the
+  # network can memorise individual trajectories quickly; input noise makes that
+  # much harder without reducing capacity.
+  input_noise_std: 0.10
+  # Halve the learning rate when validation ROC-AUC plateaus.
+  lr_scheduler_patience: 4
+  # Early stopping on validation ROC-AUC (threshold-free, stable on imbalanced data).
+  patience: 12
+  class_weighting: true
+  grad_clip: 1.0
+  # Weight of the in-batch demographic-parity penalty (0.0 disables it).
+  fairness_lambda: 0.15
+  num_workers: 0
+
+inference:
+  # The paper uses 100 Monte Carlo Dropout samples; the full profile matches it.
+  # config/demo.yaml drops to 30 purely for demo speed.
+  mc_samples: 100
+  # Binary decision threshold. Training also tunes an F1-optimal threshold on the
+  # validation split and stores it in training_metadata.json.
+  risk_threshold: 0.5
+  use_tuned_threshold: true
+  # Advisor-capacity constraint: the tuned threshold may not flag more than this
+  # share of the cohort. A list of 60% of students is not an early-warning signal,
+  # it is a spreadsheet nobody acts on.
+  max_flag_rate: 0.40
+  # Presentation bands (low / medium / high) are derived from the operating
+  # threshold rather than assumed to sit at 0.35 and 0.60. Class weighting shifts
+  # the probability scale, so fixed bands drift out of step with the point at
+  # which the system would actually flag a student:
+  #   low    = below the operating threshold (not flagged)
+  #   medium = flagged
+  #   high   = flagged with a wide margin, i.e. `high_band_margin` of the way
+  #            from the threshold to certainty.
+  high_band_margin: 0.45
+  # MC-dropout std above which a prediction is escalated for human review.
+  # This is a policy dial, not a learned quantity: it sets how much disagreement
+  # between stochastic passes an institution is willing to act on. The resulting
+  # review rate is reported in artifacts/metrics/uncertainty_metrics.json.
+  uncertainty_review_threshold: 0.08
+  # Probabilities inside +/- this band around the decision threshold are also
+  # escalated for human review ("too close to call").
+  borderline_review_band: 0.10
+  top_k_attention_weeks: 3
+  top_k_indicators: 4
+
+fairness:
+  sensitive_attributes: ["gender", "age_group", "academic_background"]
+  # Groups with fewer than this many test students are reported but flagged as
+  # statistically unreliable rather than being silently trusted.
+  min_group_size: 30
+
+paths:
+  artifacts_dir: artifacts
+  model_dir: artifacts/model
+  metrics_dir: artifacts/metrics
+  fairness_dir: artifacts/fairness
+  explanations_dir: artifacts/explanations
+  plots_dir: artifacts/plots
+  predictions_dir: artifacts/predictions
