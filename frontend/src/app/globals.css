@@ -1,0 +1,287 @@
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------------------
+   Theme tokens.
+
+   A light-first palette with a slightly warm neutral ramp — this is a tool an
+   educator might have open all day, so contrast is high but nothing glares.
+   Dark mode is driven by a `dark` class on <html>, set before paint by the
+   inline script in layout.tsx to avoid a flash.
+--------------------------------------------------------------------------- */
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --background: #f8fafc;
+  --surface: #ffffff;
+  --surface-muted: #f1f5f9;
+  --border: #e2e8f0;
+  --foreground: #0f172a;
+  --muted-foreground: #64748b;
+  --accent: #6366f1;
+  --ring: #818cf8;
+}
+
+.dark {
+  --background: #0b1120;
+  --surface: #111a2e;
+  --surface-muted: #16223c;
+  --border: #22314f;
+  --foreground: #e8eefc;
+  --muted-foreground: #94a3b8;
+  --accent: #818cf8;
+  --ring: #6366f1;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-border: var(--border);
+  --color-foreground: var(--foreground);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Code", Consolas, monospace;
+}
+
+* {
+  border-color: var(--border);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* A soft aurora behind the header, so the page has some depth without noise. */
+.aurora {
+  background-image:
+    radial-gradient(ellipse 60% 50% at 15% -10%, color-mix(in oklab, var(--accent) 22%, transparent), transparent),
+    radial-gradient(ellipse 50% 45% at 85% -20%, color-mix(in oklab, #14b8a6 18%, transparent), transparent);
+}
+
+::selection {
+  background: color-mix(in oklab, var(--accent) 30%, transparent);
+}
+
+/* Scrollbars that match the surface rather than the OS default. */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: color-mix(in oklab, var(--muted-foreground) 35%, transparent);
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in oklab, var(--muted-foreground) 55%, transparent);
+  background-clip: content-box;
+}
+
+/* Recharts injects its own focus outline; keep ours consistent instead. */
+.recharts-wrapper:focus,
+.recharts-surface:focus {
+  outline: none;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.animate-rise {
+  animation: rise 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-rise {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Landing page.
+
+   Only the marketing surface at `/` uses these. The dashboard stays flat and
+   quiet on purpose; this is the one place the project is allowed to be pretty.
+--------------------------------------------------------------------------- */
+
+/* Wider, softer version of `.aurora` for the hero, with a third light low down
+   so the fold has something to sit on. */
+.hero-aurora {
+  background-image:
+    radial-gradient(
+      ellipse 65% 55% at 8% -12%,
+      color-mix(in oklab, var(--accent) 28%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 55% 50% at 92% -8%,
+      color-mix(in oklab, #14b8a6 24%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 70% 40% at 50% 108%,
+      color-mix(in oklab, #8b5cf6 14%, transparent),
+      transparent 72%
+    );
+}
+
+/* Faint engineering grid, faded out at the edges so it never reads as a table. */
+.grid-lines {
+  background-image:
+    linear-gradient(to right, color-mix(in oklab, var(--border) 85%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklab, var(--border) 85%, transparent) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: radial-gradient(ellipse 65% 70% at 50% 0%, #000 25%, transparent 78%);
+  mask-image: radial-gradient(ellipse 65% 70% at 50% 0%, #000 25%, transparent 78%);
+}
+
+.text-gradient {
+  background-image: linear-gradient(
+    118deg,
+    var(--foreground) 0%,
+    color-mix(in oklab, var(--accent) 80%, var(--foreground)) 48%,
+    color-mix(in oklab, #14b8a6 65%, var(--foreground)) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Hairline gradient rule used to separate the big sections. */
+.rule {
+  height: 1px;
+  background-image: linear-gradient(
+    to right,
+    transparent,
+    color-mix(in oklab, var(--border) 100%, transparent) 15%,
+    color-mix(in oklab, var(--accent) 35%, transparent) 50%,
+    color-mix(in oklab, var(--border) 100%, transparent) 85%,
+    transparent
+  );
+}
+
+/* Scroll-in reveal. The `data-shown` attribute is set by the Reveal component;
+   the <noscript> rule on the page makes everything visible without JS. */
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal[data-shown="true"] {
+  opacity: 1;
+  transform: none;
+}
+
+/* A single pass of light across a button on hover. */
+.shine {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(
+    110deg,
+    transparent 35%,
+    rgba(255, 255, 255, 0.28) 50%,
+    transparent 65%
+  );
+  transform: translateX(-110%);
+  transition: transform 0.75s ease;
+}
+
+.shine:hover::after {
+  transform: translateX(110%);
+}
+
+/* Cards that lift a little when pointed at. */
+.lift {
+  transition:
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.lift:hover {
+  transform: translateY(-3px);
+  border-color: color-mix(in oklab, var(--accent) 40%, var(--border));
+  box-shadow: 0 12px 32px -12px color-mix(in oklab, var(--accent) 45%, transparent);
+}
+
+/* Slow drift for the hero's ambient light, kept subtle enough to read past. */
+@keyframes drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(0, -14px, 0) scale(1.04);
+  }
+}
+
+.animate-drift {
+  animation: drift 16s ease-in-out infinite;
+}
+
+@keyframes dash {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Draws the hero sparkline in once on load. */
+.animate-draw {
+  stroke-dasharray: 1200;
+  stroke-dashoffset: 1200;
+  animation: dash 2s cubic-bezier(0.22, 1, 0.36, 1) 0.35s forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .shine::after,
+  .animate-drift {
+    animation: none;
+    transition: none;
+  }
+  .animate-draw {
+    stroke-dashoffset: 0;
+    animation: none;
+  }
+  .lift:hover {
+    transform: none;
+  }
+}
