@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Environments / editors
+.env
+.idea/
+.vscode/
+.DS_Store
+
+# Generated data (regenerate with `make data` / `make features`)
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+
+# Large / regenerable prediction caches
+artifacts/predictions/*
+!artifacts/predictions/.gitkeep
+
+# --------------------------------------------------------------------------
+# Small, reviewable artifacts ARE tracked on purpose: anyone browsing this
+# repository on GitHub should be able to read the real, measured numbers
+# (metrics, fairness report, sample explanation, attention plot) and the
+# small demo checkpoint without running the pipeline first.
+# --------------------------------------------------------------------------
+!artifacts/metrics/*.json
+!artifacts/fairness/*.json
+!artifacts/explanations/*.json
+!artifacts/plots/*.png
+!artifacts/model/*.pt
+!artifacts/model/*.json
+# ...except the ablation's throwaway comparison checkpoint, which is regenerable
+# and would double the committed model weight for no reader benefit.
+artifacts/model/model_baseline_no_fairness.pt

@@ -1,0 +1,25 @@
+# Runtime dependencies for the HATF LMS Early Warning POC.
+# Preferred install path is `uv sync` (see README). This file is provided so the
+# project also works with a plain `pip install -r requirements.txt`.
+#
+# On Linux, `pip install torch` pulls large CUDA wheels. For a CPU-only install use:
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu
+#   pip install -r requirements.txt
+
+torch>=2.2
+numpy>=1.26
+pandas>=2.1
+scikit-learn>=1.4
+pyarrow>=15.0
+pyyaml>=6.0
+pydantic>=2.6
+fastapi>=0.110
+uvicorn[standard]>=0.29
+streamlit>=1.33
+plotly>=5.20
+matplotlib>=3.8
+requests>=2.31
+
+# Testing
+pytest>=8.0
+httpx>=0.27
