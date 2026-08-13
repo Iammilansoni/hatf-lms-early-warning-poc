@@ -1,0 +1,78 @@
+# ---------------------------------------------------------------------------
+# docker compose up
+#   -> API       on http://localhost:8000/docs
+#   -> Dashboard on http://localhost:3000
+#
+# The API image runs the whole pipeline at build time, so the stack comes up
+# with a trained model and cached predictions already in place.
+#
+# The optional `streamlit` profile brings up the lightweight Python dashboard
+# instead of (or alongside) the Next.js one:
+#   docker compose --profile streamlit up
+# ---------------------------------------------------------------------------
+
+services:
+  api:
+    build: .
+    image: hatf-lms-early-warning-poc:latest
+    container_name: hatf-api
+    command: ["uvicorn", "src.api.main:app", "--host", "0.0.0.0", "--port", "8000"]
+    environment:
+      HATF_CONFIG: demo.yaml
+    ports:
+      - "8000:8000"
+    volumes:
+      - artifacts:/app/artifacts
+      - data:/app/data
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=4).status==200 else 1)"
+      interval: 20s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+  web:
+    build:
+      context: ./frontend
+      args:
+        # The browser talks to the API directly, so this is the host-side URL,
+        # not the compose-network one.
+        NEXT_PUBLIC_API_URL: http://localhost:8000
+    image: hatf-lms-early-warning-web:latest
+    container_name: hatf-web
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "3000:3000"
+
+  # Optional: the Python dashboard, for a demo with no Node toolchain involved.
+  streamlit:
+    image: hatf-lms-early-warning-poc:latest
+    container_name: hatf-streamlit
+    profiles: ["streamlit"]
+    depends_on:
+      api:
+        condition: service_healthy
+    command:
+      - streamlit
+      - run
+      - src/dashboard/app.py
+      - --server.port=8501
+      - --server.address=0.0.0.0
+    environment:
+      HATF_CONFIG: demo.yaml
+      HATF_API_URL: http://api:8000
+    ports:
+      - "8501:8501"
+    volumes:
+      - artifacts:/app/artifacts
+      - data:/app/data
+
+volumes:
+  artifacts:
+  data:
