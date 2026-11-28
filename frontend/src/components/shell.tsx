@@ -17,6 +17,7 @@ import {
   User,
 } from "lucide-react";
 
+import { API_URL } from "@/lib/api";
 import { cn, RESPONSIBLE_AI_BANNER } from "@/lib/utils";
 
 const NAV = [
@@ -136,7 +137,7 @@ export function Footer() {
         <p>
           Synthetic data only. Not validated for production use.{" "}
           <a
-            href="http://localhost:8000/docs"
+            href={`${API_URL}/docs`}
             target="_blank"
             rel="noreferrer"
             className="font-medium text-accent underline-offset-4 hover:underline"

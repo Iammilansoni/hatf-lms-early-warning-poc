@@ -50,7 +50,7 @@ export default async function CohortPage({ searchParams }: { searchParams: Searc
         </section>
 
         <PlainSummary
-          question="“It's week {n}. Which of my 500 students should I be worried about?”"
+          question={`“It's week ${week}. Which of my ${cohort.total_students} students should I be worried about?”`}
           answer="Every student is scored using only what has happened up to the week you pick below. The list at the bottom is sorted so the students most worth a conversation are at the top. Nothing here decides anything — it decides what to look at first."
         >
           <Link

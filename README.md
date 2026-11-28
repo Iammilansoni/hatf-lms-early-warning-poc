@@ -9,6 +9,7 @@
 [![FastAPI](https://img.shields.io/badge/FastAPI-REST-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
 [![Next.js](https://img.shields.io/badge/Next.js-15-000000?logo=nextdotjs&logoColor=white)](https://nextjs.org/)
 [![Tests](https://img.shields.io/badge/tests-110%20passing-3fb950)](tests/)
+[![Live Demo](https://img.shields.io/badge/live_demo-vercel-000000?logo=vercel&logoColor=white)](https://hatf-lms-early-warning-poc.vercel.app/)
 [![License](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
 </div>

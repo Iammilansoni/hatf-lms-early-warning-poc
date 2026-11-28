@@ -23,6 +23,7 @@ import {
 } from "lucide-react";
 
 import { CopyButton, LandingNav, Reveal } from "@/components/landing";
+import { API_URL } from "@/lib/api";
 
 /**
  * The project's landing page.
@@ -749,7 +750,7 @@ export default function LandingPage() {
                 ))}
               </ul>
               <a
-                href="http://localhost:8000/docs"
+                href={`${API_URL}/docs`}
                 target="_blank"
                 rel="noreferrer"
                 className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-accent hover:underline"
@@ -890,7 +891,7 @@ export default function LandingPage() {
                   </Link>
                 ))}
                 <a
-                  href="http://localhost:8000/docs"
+                  href={`${API_URL}/docs`}
                   target="_blank"
                   rel="noreferrer"
                   className="block text-muted-foreground transition hover:text-foreground"
