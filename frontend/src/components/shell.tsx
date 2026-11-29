@@ -77,7 +77,7 @@ export function Header() {
           </span>
         </Link>
 
-        <nav className="ml-auto flex items-center gap-1 overflow-x-auto">
+        <nav className="ml-auto flex min-w-0 items-center gap-1 overflow-x-auto py-0.5 pr-1">
           {NAV.map(({ href, label, icon: Icon }) => {
             const active = pathname === href || pathname.startsWith(`${href}/`);
             return (
@@ -96,10 +96,10 @@ export function Header() {
               </Link>
             );
           })}
-          <div className="ml-1">
-            <ThemeToggle />
-          </div>
         </nav>
+        <div className="shrink-0">
+          <ThemeToggle />
+        </div>
       </div>
     </header>
   );

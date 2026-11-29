@@ -185,7 +185,7 @@ def baseline_comparison_chart(results: dict[str, dict]) -> go.Figure:
     colours = [
         ACCENT
         if entry["family"] == "proposed"
-        else CHART_COLORS["medium"]
+        else RISK_COLORS["medium"]
         if entry["family"] == "ablation"
         else NEUTRAL
         for _, entry in ordered

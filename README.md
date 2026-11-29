@@ -8,7 +8,7 @@
 [![PyTorch](https://img.shields.io/badge/PyTorch-CPU-EE4C2C?logo=pytorch&logoColor=white)](https://pytorch.org/)
 [![FastAPI](https://img.shields.io/badge/FastAPI-REST-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
 [![Next.js](https://img.shields.io/badge/Next.js-15-000000?logo=nextdotjs&logoColor=white)](https://nextjs.org/)
-[![Tests](https://img.shields.io/badge/tests-110%20passing-3fb950)](tests/)
+[![CI](https://github.com/Iammilansoni/hatf-lms-early-warning-poc/actions/workflows/ci.yml/badge.svg)](https://github.com/Iammilansoni/hatf-lms-early-warning-poc/actions/workflows/ci.yml)
 [![Live Demo](https://img.shields.io/badge/live_demo-vercel-000000?logo=vercel&logoColor=white)](https://hatf-lms-early-warning-poc.vercel.app/)
 [![License](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
