@@ -63,4 +63,4 @@ jobs:
       - name: Build
         run: npm run build
         env:
-          NEXT_PUBLIC_API_URL: https://hatf-lms-api.onrender.com
+          NEXT_PUBLIC_API_URL: https://hatf-lms-early-warning-poc.onrender.com
